@@ -1,22 +1,39 @@
 {
   "expo": {
-    "name": "frontend",
+    "name": "IACam Edge AI",
     "slug": "frontend",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "scheme": "iacam",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capturar fotos e vídeos com a câmera",
+        "NSMicrophoneUsageDescription": "Gravar áudio nos seus vídeos",
+        "NSPhotoLibraryUsageDescription": "Salvar e visualizar suas mídias",
+        "NSPhotoLibraryAddUsageDescription": "Salvar fotos e vídeos na galeria",
+        "NSLocationWhenInUseUsageDescription": "Adicionar localização às fotos (opcional)",
+        "NSMotionUsageDescription": "Estabilizar a mira com sensores de movimento"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000000"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.HIGH_SAMPLING_RATE_SENSORS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -32,6 +49,22 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#000000"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Capturar fotos e vídeos com a câmera",
+          "microphonePermission": "Gravar áudio nos seus vídeos",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Salvar e visualizar suas mídias",
+          "savePhotosPermission": "Salvar fotos e vídeos na galeria",
+          "isAccessMediaLocationEnabled": true
         }
       ]
     ],
