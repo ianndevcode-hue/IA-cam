@@ -1,0 +1,169 @@
+{
+  "app_name": "IACam Edge AI",
+  "personality": "7 Dark-First Utility DARK",
+  "personality_one_liner": "A high-performance, command-center camera tool with pure OLED blacks, fast scanning hierarchy, and precision controls.",
+  "color": {
+    "surface": "#000000",
+    "onSurface": "#FFFFFF",
+    "surfaceSecondary": "#121212",
+    "onSurfaceSecondary": "#E4E4E7",
+    "surfaceTertiary": "#1E1E1E",
+    "onSurfaceTertiary": "#A1A1AA",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#000000",
+    "brand": "#06B6D4",
+    "brandPrimary": "#06B6D4",
+    "onBrandPrimary": "#000000",
+    "brandSecondary": "#F59E0B",
+    "onBrandSecondary": "#000000",
+    "brandTertiary": "#083344",
+    "onBrandTertiary": "#22D3EE",
+    "success": "#10B981",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F59E0B",
+    "onWarning": "#000000",
+    "error": "#EF4444",
+    "onError": "#FFFFFF",
+    "info": "#3B82F6",
+    "onInfo": "#FFFFFF",
+    "border": "#27272A",
+    "borderStrong": "#3F3F46",
+    "divider": "#27272A"
+  },
+  "typography": {
+    "displayFontFamily": "Barlow Condensed",
+    "textFontFamily": "Satoshi",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous spacing around capture controls to prevent mis-taps; HUD elements must respect Safe Area and not obscure the central viewfinder.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "stack_only",
+  "icon_set": "MaterialCommunityIcons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use only for non-critical overlays like the before/after slider handle or editor top-bar"
+    ],
+    "dont's": [
+      "Never use on the main camera HUD or Pro panels. Pure black and tonal greys save battery and eliminate glare."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Camera HUD",
+      "purpose": "Full-screen live preview command center for photo and video capture.",
+      "states": {
+        "loading": "Dark screen with subtle pulsing center reticle",
+        "empty": "N/A",
+        "error": "Centered 'Camera Error' text with 'Restart' button"
+      },
+      "layout": "Full-bleed absolute preview. Top Edge: Status chips (Mode, FPS, Battery). Left Edge: Vertical icon strip (Flash, HDR, Settings). Bottom Area (Bottom-up): Shutter row (Gallery thumb, Large Shutter, Lens Flip) -> Mode Carousel (RETRATO, FOTO, PRO, MAIS) -> Zoom pill row (0.5, 1x, 2, 5, 20... 120x) using brandSecondary for extreme zoom. All HUD items use surfaceSecondary with high opacity to separate from the live feed."
+    },
+    {
+      "name": "Pro Panel & AI Panel",
+      "purpose": "Drawer/Bottom Sheet for manual camera tuning and AI feature toggles.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Bottom Sheet sitting over the viewfinder. Pro: Film-style horizontal scrubber dial at the bottom, dynamic numeric readout above it using Barlow Condensed. AI: Vertical list of cards (Icon, Title, Subtitle, Switch toggle) with tonal borders."
+    },
+    {
+      "name": "Editor & Before/After",
+      "purpose": "Photo tuning and comparison using a visual divider.",
+      "states": {
+        "loading": "Skeleton image loading",
+        "empty": "N/A",
+        "error": "Failed to load image"
+      },
+      "layout": "Top half: Image preview with an interactive vertical slider (left side 'Before', right side 'After'). Bottom half: Scrollable tab categories (Básico, Detalhes, Cor, etc.) with thick horizontal sliders for Exposure, Contrast, etc."
+    },
+    {
+      "name": "Diagnostics & Thermal",
+      "purpose": "System health checks and thermal monitoring.",
+      "states": {
+        "loading": "Gauges spinning up to values",
+        "empty": "N/A",
+        "error": "Sensor read error"
+      },
+      "layout": "Grid of circular gauges for Thermal/CPU/GPU. Vertical list for Diagnostics with trailing icons (green checkmarks for Success, amber for warning)."
+    },
+    {
+      "name": "Gallery & Render Queue",
+      "purpose": "Media management and AI processing status.",
+      "states": {
+        "loading": "Skeleton grid",
+        "empty": "Icon + 'No photos yet' + CTA to Camera",
+        "error": "Storage read error"
+      },
+      "layout": "Top tab row. Gallery: 3-column grid grouped by Date headers. Render Queue: Vertical list of cards with progress bars (brandPrimary fill) and processing status text."
+    }
+  ],
+  "images": {
+    "onboarding_city_night": {
+      "url": "https://images.unsplash.com/photo-1611416457332-946853cc75d6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBuaWdodCUyMGNpdHlzY2FwZSUyMG5lb24lMjBsaWdodHN8ZW58MHx8fHwxNzgyNjY2NjE3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Professional night cityscape used for low-light AI demo"
+    },
+    "editor_portrait": {
+      "url": "https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBzdHVkaW8lMjBwb3J0cmFpdCUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc4MjY2NjYyMnww&ixlib=rb-4.1.0&q=85",
+      "alt": "High-quality studio portrait for editor demo"
+    },
+    "gallery_thumb": {
+      "url": "https://images.unsplash.com/photo-1513061379709-ef0cd1695189?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBuaWdodCUyMGNpdHlzY2FwZSUyMG5lb24lMjBsaWdodHN8ZW58MHx8fHwxNzgyNjY2NjE3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Gallery thumbnail placeholder"
+    },
+    "motorola_logo": {
+      "url": "https://images.unsplash.com/photo-1681928411603-f44aea785a28?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxtb3Rvcm9sYSUyMGVkZ2UlMjBsb2dvJTIwcG5nfGVufDB8fHx8MTc4MjY2NjYyMnww&ixlib=rb-4.1.0&q=85",
+      "alt": "Motorola Edge logo"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the pure black (#000000) base background for the Camera HUD. The viewfinder must be full-bleed, stretching edge-to-edge behind the HUD controls.",
+    "Implement the Barlow Condensed font for all metric readouts (ISO, EV, Shutter Speed, FPS, Zoom levels) to create an industrial, pro-camera feel.",
+    "For the zoom selector, use a horizontally scrollable pill row. Highlight the active stop with the brand primary color, except for 120x, which must use brandSecondary (#F59E0B) to indicate extreme AI zoom.",
+    "Use MaterialCommunityIcons because it contains specific, recognizable photography icons (e.g., aperture, camera-iris, white-balance-sunny, flash-auto).",
+    "Ensure the Pro Panel's horizontal dial/scrubber allows fluid, granular adjustments mimicking a physical camera dial.",
+    "Implement the thermal gauges and diagnostic rows with the exact status colors provided (success for OK, warning for high temp or issues)."
+  ],
+  "haptics": {
+    "shutter_press": "heavy",
+    "zoom_change": "light",
+    "dial_tick": "selection",
+    "mode_swipe": "medium",
+    "toggle_ai": "light"
+  }
+}
